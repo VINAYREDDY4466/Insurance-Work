@@ -1,0 +1,154 @@
+<div class="management-dashboard">
+  <h1>Executive Management Dashboard</h1>
+  <p class="subtitle">Reinsurance Analytics & Compliance Summary</p>
+  
+  <div class="dashboard-sections">
+    <!-- Risk Exposure Section -->
+    <div class="section">
+      <h2>Risk Exposure</h2>
+      <div class="risk-grid">
+        <div class="summary-card">
+          <div class="card-label">Total Risk</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.totalRisk) }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Ceded Risk</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.cededRisk) }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Retained Risk</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.retainedRisk) }}</div>
+        </div>
+        <div class="summary-card highlight">
+          <div class="card-label">Exposure</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.retainedRisk) }}</div>
+          <div class="card-note">Total Risk - Ceded Risk</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profitability Section -->
+    <div class="section">
+      <h2>Profitability</h2>
+      <div class="profitability-grid">
+        <div class="summary-card">
+          <div class="card-label">Total Premium</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.totalPremium) }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Total Claims</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.totalClaims) }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Recovered Claims</div>
+          <div class="card-value">{{ formatCurrency(analyticsData.recoveredClaims) }}</div>
+        </div>
+        <div class="summary-card highlight">
+          <div class="card-label">Net Profitability</div>
+          <div class="card-value">{{ formatCurrency(calculateProfitability()) }}</div>
+          <div class="card-note">Premium - Claims + Recovered</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Loss Ratio</div>
+          <div class="card-value">{{ formatPercentage(analyticsData.lossRatio) }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Reinsured Loss Ratio</div>
+          <div class="card-value">{{ formatPercentage(analyticsData.reinsuredLossRatio) }}</div>
+        </div>
+        <div class="summary-card">
+          <div class="card-label">Treaty Utilization</div>
+          <div class="card-value">{{ formatPercentage(analyticsData.treatyUtilization) }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compliance Status Section -->
+    <div class="section">
+      <h2>Compliance Status</h2>
+      <div class="compliance-grid">
+        <div class="compliance-summary-card" [ngClass]="getComplianceClass(complianceData.irdaiCompliant)">
+          <div class="compliance-title">IRDAI Compliance</div>
+          <div class="compliance-status-large">{{ getComplianceStatus(complianceData.irdaiCompliant) }}</div>
+        </div>
+        <div class="compliance-summary-card" [ngClass]="getComplianceClass(complianceData.solvencyCompliant)">
+          <div class="compliance-title">Solvency II Compliance</div>
+          <div class="compliance-status-large">{{ getComplianceStatus(complianceData.solvencyCompliant) }}</div>
+        </div>
+        <div class="compliance-summary-card">
+          <div class="compliance-title">Outstanding Recovery</div>
+          <div class="compliance-status-large">{{ formatPercentage(complianceData.outstandingPercentage) }}</div>
+          <div class="compliance-detail">{{ formatCurrency(complianceData.outstandingRecovery) }} of {{ formatCurrency(complianceData.totalRecovery) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Summary Table -->
+  <div class="executive-summary">
+    <h2>Executive Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Metric</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3">Risk Exposure</td>
+          <td>Total Risk</td>
+          <td>{{ formatCurrency(analyticsData.totalRisk) }}</td>
+        </tr>
+        <tr>
+          <td>Ceded Risk</td>
+          <td>{{ formatCurrency(analyticsData.cededRisk) }}</td>
+        </tr>
+        <tr>
+          <td>Retained Risk</td>
+          <td>{{ formatCurrency(analyticsData.retainedRisk) }}</td>
+        </tr>
+        <tr>
+          <td rowspan="4">Profitability</td>
+          <td>Total Premium</td>
+          <td>{{ formatCurrency(analyticsData.totalPremium) }}</td>
+        </tr>
+        <tr>
+          <td>Loss Ratio</td>
+          <td>{{ formatPercentage(analyticsData.lossRatio) }}</td>
+        </tr>
+        <tr>
+          <td>Reinsured Loss Ratio</td>
+          <td>{{ formatPercentage(analyticsData.reinsuredLossRatio) }}</td>
+        </tr>
+        <tr>
+          <td>Treaty Utilization</td>
+          <td>{{ formatPercentage(analyticsData.treatyUtilization) }}</td>
+        </tr>
+        <tr>
+          <td rowspan="3">Compliance</td>
+          <td>IRDAI Compliance</td>
+          <td>
+            <span [ngClass]="'status-badge ' + getComplianceClass(complianceData.irdaiCompliant)">
+              {{ getComplianceStatus(complianceData.irdaiCompliant) }}
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>Solvency II Compliance</td>
+          <td>
+            <span [ngClass]="'status-badge ' + getComplianceClass(complianceData.solvencyCompliant)">
+              {{ getComplianceStatus(complianceData.solvencyCompliant) }}
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>Outstanding Recovery %</td>
+          <td>{{ formatPercentage(complianceData.outstandingPercentage) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

@@ -1,0 +1,216 @@
+.management-dashboard {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.management-dashboard h1 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 32px;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.dashboard-sections {
+  margin-bottom: 40px;
+}
+
+.section {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 24px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.risk-grid,
+.profitability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card.highlight {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+}
+
+.card-label {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.summary-card.highlight .card-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.summary-card.highlight .card-value {
+  color: white;
+}
+
+.card-note {
+  font-size: 12px;
+  color: #95a5a6;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.summary-card.highlight .card-note {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.compliance-summary-card {
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.compliance-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.compliance-summary-card.compliant {
+  border-color: #27ae60;
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: white;
+}
+
+.compliance-summary-card.non-compliant {
+  border-color: #e74c3c;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+
+.compliance-title {
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.compliance-status-large {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.compliance-detail {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+.executive-summary {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.executive-summary h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 24px;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+
+.executive-summary table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.executive-summary th {
+  background: #f8f9fa;
+  color: #2c3e50;
+  padding: 14px;
+  text-align: left;
+  border-bottom: 2px solid #3498db;
+  font-weight: 600;
+}
+
+.executive-summary td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #34495e;
+}
+
+.executive-summary tr:hover {
+  background: #f8f9fa;
+}
+
+.executive-summary tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.status-badge.compliant {
+  background: #27ae60;
+  color: white;
+}
+
+.status-badge.non-compliant {
+  background: #e74c3c;
+  color: white;
+}
+

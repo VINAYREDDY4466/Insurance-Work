@@ -1,0 +1,39 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>ReSure – Reinsurance Management System</h1>
+    <p class="subtitle">Module 4.5 – Reinsurance Analytics & Compliance</p>
+  </header>
+
+  <nav class="navigation">
+    <button 
+      class="nav-button" 
+      [class.active]="currentView === 'management'"
+      (click)="setView('management')">
+      Management Dashboard
+    </button>
+    <button 
+      class="nav-button" 
+      [class.active]="currentView === 'analytics'"
+      (click)="setView('analytics')">
+      Analytics Dashboard
+    </button>
+    <button 
+      class="nav-button" 
+      [class.active]="currentView === 'compliance'"
+      (click)="setView('compliance')">
+      Compliance Report
+    </button>
+  </nav>
+
+  <main class="main-content">
+    @if (currentView === 'management') {
+      <app-management-dashboard></app-management-dashboard>
+    }
+    @if (currentView === 'analytics') {
+      <app-analytics-dashboard></app-analytics-dashboard>
+    }
+    @if (currentView === 'compliance') {
+      <app-compliance-report></app-compliance-report>
+    }
+  </main>
+</div>

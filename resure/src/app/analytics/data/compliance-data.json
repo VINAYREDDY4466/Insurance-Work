@@ -1,0 +1,15 @@
+{
+  "solvencyCompliant": true,
+  "irdaiCompliant": true,
+  "outstandingRecovery": 2500000,
+  "totalRecovery": 10000000,
+  "description": {
+    "solvencyCompliant": "Compliance with Solvency II regulatory requirements",
+    "irdaiCompliant": "Compliance with IRDAI (Insurance Regulatory and Development Authority of India) requirements",
+    "outstandingRecovery": "Amount of recovery still pending from reinsurers",
+    "totalRecovery": "Total amount of recovery from reinsurers",
+    "outstandingPercentage": "Outstanding Recovery Percentage = (Outstanding Recovery / Total Recovery) * 100",
+    "generatedDate": "Date when the compliance report was generated"
+  }
+}
+

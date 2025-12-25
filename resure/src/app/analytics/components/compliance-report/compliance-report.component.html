@@ -1,0 +1,91 @@
+<div class="compliance-report">
+  <h2>Compliance Report</h2>
+  
+  <div class="compliance-grid">
+    <div class="compliance-card" [ngClass]="getComplianceClass(complianceData.irdaiCompliant)">
+      <div class="compliance-label">IRDAI Compliance</div>
+      <div class="compliance-status">{{ getComplianceStatus(complianceData.irdaiCompliant) }}</div>
+      <div class="compliance-icon">{{ complianceData.irdaiCompliant ? '✓' : '✗' }}</div>
+    </div>
+
+    <div class="compliance-card" [ngClass]="getComplianceClass(complianceData.solvencyCompliant)">
+      <div class="compliance-label">Solvency II Compliance</div>
+      <div class="compliance-status">{{ getComplianceStatus(complianceData.solvencyCompliant) }}</div>
+      <div class="compliance-icon">{{ complianceData.solvencyCompliant ? '✓' : '✗' }}</div>
+    </div>
+  </div>
+
+  <div class="recovery-section">
+    <h3>Recovery Status</h3>
+    <div class="recovery-metrics">
+      <div class="recovery-card">
+        <div class="recovery-label">Total Recovery</div>
+        <div class="recovery-value">{{ formatCurrency(complianceData.totalRecovery) }}</div>
+      </div>
+
+      <div class="recovery-card">
+        <div class="recovery-label">Outstanding Recovery</div>
+        <div class="recovery-value">{{ formatCurrency(complianceData.outstandingRecovery) }}</div>
+      </div>
+
+      <div class="recovery-card highlight">
+        <div class="recovery-label">Outstanding Percentage</div>
+        <div class="recovery-value">{{ formatPercentage(complianceData.outstandingPercentage) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-info">
+    <div class="info-card">
+      <div class="info-label">Report Generated Date</div>
+      <div class="info-value">{{ formatDate(complianceData.generatedDate) }}</div>
+    </div>
+  </div>
+
+  <div class="compliance-table">
+    <h3>Compliance Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Compliance Type</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>IRDAI Compliance</td>
+          <td>
+            <span [ngClass]="'status-badge ' + getComplianceClass(complianceData.irdaiCompliant)">
+              {{ getComplianceStatus(complianceData.irdaiCompliant) }}
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>Solvency II Compliance</td>
+          <td>
+            <span [ngClass]="'status-badge ' + getComplianceClass(complianceData.solvencyCompliant)">
+              {{ getComplianceStatus(complianceData.solvencyCompliant) }}
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>Outstanding Recovery</td>
+          <td>{{ formatCurrency(complianceData.outstandingRecovery) }}</td>
+        </tr>
+        <tr>
+          <td>Total Recovery</td>
+          <td>{{ formatCurrency(complianceData.totalRecovery) }}</td>
+        </tr>
+        <tr>
+          <td>Outstanding Percentage</td>
+          <td>{{ formatPercentage(complianceData.outstandingPercentage) }}</td>
+        </tr>
+        <tr>
+          <td>Generated Date</td>
+          <td>{{ formatDate(complianceData.generatedDate) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

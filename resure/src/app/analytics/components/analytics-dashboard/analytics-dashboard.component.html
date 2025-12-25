@@ -1,0 +1,101 @@
+<div class="analytics-dashboard">
+  <h2>Reinsurance Analytics Dashboard</h2>
+  
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Total Risk</div>
+      <div class="metric-value">{{ formatCurrency(analyticsData.totalRisk) }}</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Ceded Risk</div>
+      <div class="metric-value">{{ formatCurrency(analyticsData.cededRisk) }}</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Retained Risk</div>
+      <div class="metric-value">{{ formatCurrency(analyticsData.retainedRisk) }}</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Total Premium</div>
+      <div class="metric-value">{{ formatCurrency(analyticsData.totalPremium) }}</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Total Claims</div>
+      <div class="metric-value">{{ formatCurrency(analyticsData.totalClaims) }}</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Recovered Claims</div>
+      <div class="metric-value">{{ formatCurrency(analyticsData.recoveredClaims) }}</div>
+    </div>
+
+    <div class="metric-card highlight">
+      <div class="metric-label">Loss Ratio</div>
+      <div class="metric-value">{{ formatPercentage(analyticsData.lossRatio) }}</div>
+    </div>
+
+    <div class="metric-card highlight">
+      <div class="metric-label">Reinsured Loss Ratio</div>
+      <div class="metric-value">{{ formatPercentage(analyticsData.reinsuredLossRatio) }}</div>
+    </div>
+
+    <div class="metric-card highlight">
+      <div class="metric-label">Treaty Utilization</div>
+      <div class="metric-value">{{ formatPercentage(analyticsData.treatyUtilization) }}</div>
+    </div>
+  </div>
+
+  <div class="summary-table">
+    <h3>Summary Table</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Total Risk</td>
+          <td>{{ formatCurrency(analyticsData.totalRisk) }}</td>
+        </tr>
+        <tr>
+          <td>Ceded Risk</td>
+          <td>{{ formatCurrency(analyticsData.cededRisk) }}</td>
+        </tr>
+        <tr>
+          <td>Retained Risk</td>
+          <td>{{ formatCurrency(analyticsData.retainedRisk) }}</td>
+        </tr>
+        <tr>
+          <td>Total Premium</td>
+          <td>{{ formatCurrency(analyticsData.totalPremium) }}</td>
+        </tr>
+        <tr>
+          <td>Total Claims</td>
+          <td>{{ formatCurrency(analyticsData.totalClaims) }}</td>
+        </tr>
+        <tr>
+          <td>Recovered Claims</td>
+          <td>{{ formatCurrency(analyticsData.recoveredClaims) }}</td>
+        </tr>
+        <tr>
+          <td>Loss Ratio</td>
+          <td>{{ formatPercentage(analyticsData.lossRatio) }}</td>
+        </tr>
+        <tr>
+          <td>Reinsured Loss Ratio</td>
+          <td>{{ formatPercentage(analyticsData.reinsuredLossRatio) }}</td>
+        </tr>
+        <tr>
+          <td>Treaty Utilization</td>
+          <td>{{ formatPercentage(analyticsData.treatyUtilization) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

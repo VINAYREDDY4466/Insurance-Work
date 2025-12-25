@@ -1,0 +1,21 @@
+{
+  "totalRisk": 500000000,
+  "cededRisk": 200000000,
+  "totalPremium": 45000000,
+  "totalClaims": 18000000,
+  "recoveredClaims": 7200000,
+  "treatyCapacity": 250000000,
+  "premiumRate": 0.09,
+  "description": {
+    "totalRisk": "Total risk exposure in the portfolio",
+    "cededRisk": "Risk transferred to reinsurers",
+    "retainedRisk": "Risk retained by the company (Total Risk - Ceded Risk)",
+    "totalPremium": "Total premium collected",
+    "totalClaims": "Total claims paid",
+    "recoveredClaims": "Claims recovered from reinsurers",
+    "lossRatio": "Loss Ratio = (Total Claims / Total Premium) * 100",
+    "reinsuredLossRatio": "Reinsured Loss Ratio = (Recovered Claims / Ceded Premium) * 100",
+    "treatyUtilization": "Treaty Utilization = (Ceded Risk / Treaty Capacity) * 100"
+  }
+}
+
